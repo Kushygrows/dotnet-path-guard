@@ -1,11 +1,18 @@
 name: dotnet-path-guard
 label: .NET PATH Guard
 kind: standalone
-version: "1.0.0"
+version: "1.1.0"
 author: .NET PATH Guard contributors
-description: Keep .NET SDK first-use tool directories out of PATH in local Hermes sessions. Detect persistent PATH changes on Windows.
+description: Keep .NET SDK first-use tool directories out of PATH in local Hermes sessions. Check Windows PATH changes in the PATH Health view.
 requires_hermes: ">=1.0.7"
 requires_env: []
 provides_tools: []
 provides_hooks: [pre_tool_call, transform_terminal_output]
 provides_middleware: []
+config_schema:
+  mode:
+    type: str
+    choices: [protected, monitor]
+    default: protected
+    label: PATH Guard mode
+    description: "Protected adds the session SDK setting and Windows tripwire. Monitor only reports readings; it supplies neither safeguard. Reload after review."
