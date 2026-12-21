@@ -1,3 +1,5 @@
+![.NET PATH Guard — community plugin for Hermes Agent](assets/dotnet-path-guard.png)
+
 # .NET PATH Guard
 
 Keep repeated .NET SDK first runs from filling PATH with per-workspace tool directories in Hermes local terminals.
